@@ -54,7 +54,9 @@
     "mobiforce-now": "MobiForce Now",
     "escaner-redes": "Escáner de redes",
     "ciclon-monitor": "Monitor de ciclones",
-    "traductor": "Traductor de voz en vivo"
+    "traductor": "Traductor de voz en vivo",
+    "antimalware": "Antimalware",
+    "optimizador-pc": "Optimizador PC"
   },
   "repoDescriptions": {
     "kidcut": "Editor de vídeo retro 8-bit para Windows y web, con grabador de pantalla, ecualizador, conversor y voz con anti-acople (KidNoez).",
@@ -130,7 +132,8 @@
           "repos": [
             "escaner-redes",
             "pdfamd",
-            "traductor"
+            "traductor",
+            "antimalware"
           ]
         },
         {
@@ -139,6 +142,12 @@
             "kidcut",
             "pdfamd",
             "escaner-redes"
+          ]
+        },
+        {
+          "name": "PowerShell y WPF",
+          "repos": [
+            "optimizador-pc"
           ]
         }
       ]
@@ -209,6 +218,23 @@
           "name": "Documentos PDF",
           "repos": [
             "pdfamd"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Sistema y seguridad",
+      "items": [
+        {
+          "name": "Detección de malware",
+          "repos": [
+            "antimalware"
+          ]
+        },
+        {
+          "name": "Optimización de Windows",
+          "repos": [
+            "optimizador-pc"
           ]
         }
       ]

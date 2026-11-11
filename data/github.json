@@ -1,5 +1,5 @@
 {
-  "t": 1793200564965,
+  "t": 1794401510949,
   "user": {
     "login": "ehyenmanft",
     "name": "James Aranda",
@@ -10,26 +10,12 @@
     "company": "EhYenma.nft",
     "blog": "",
     "twitter_username": "slayerjamez",
-    "public_repos": 11,
+    "public_repos": 14,
     "followers": 0,
     "following": 0,
     "created_at": "2022-10-24T14:42:52Z"
   },
   "repos": [
-    {
-      "name": "traductor",
-      "description": null,
-      "language": "Python",
-      "stars": 0,
-      "forks": 0,
-      "fork": false,
-      "url": "https://github.com/ehyenmanft/traductor",
-      "homepage": null,
-      "topics": [],
-      "pushed_at": "2026-10-28T13:44:08Z",
-      "created_at": "2026-09-01T13:42:38Z",
-      "archived": false
-    },
     {
       "name": "kidcut",
       "description": null,
@@ -40,8 +26,22 @@
       "url": "https://github.com/ehyenmanft/kidcut",
       "homepage": null,
       "topics": [],
-      "pushed_at": "2026-10-26T17:32:04Z",
+      "pushed_at": "2026-11-11T12:48:48Z",
       "created_at": "2026-09-05T18:05:19Z",
+      "archived": false
+    },
+    {
+      "name": "traductor",
+      "description": null,
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "url": "https://github.com/ehyenmanft/traductor",
+      "homepage": null,
+      "topics": [],
+      "pushed_at": "2026-11-07T19:38:35Z",
+      "created_at": "2026-09-01T13:42:38Z",
       "archived": false
     },
     {
@@ -54,8 +54,50 @@
       "url": "https://github.com/ehyenmanft/escaner-redes",
       "homepage": null,
       "topics": [],
-      "pushed_at": "2026-10-19T22:07:46Z",
+      "pushed_at": "2026-11-06T14:35:55Z",
       "created_at": "2026-10-19T21:59:55Z",
+      "archived": false
+    },
+    {
+      "name": "antimalware",
+      "description": "Antimalware para Windows con motor propio: firmas públicas, heurística que aprende y detector en tiempo real",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "url": "https://github.com/ehyenmanft/antimalware",
+      "homepage": null,
+      "topics": [],
+      "pushed_at": "2026-11-06T14:30:58Z",
+      "created_at": "2026-11-06T13:31:38Z",
+      "archived": false
+    },
+    {
+      "name": "optimizador-pc",
+      "description": "Optimizador para Windows 10/11 con widget flotante de CPU, RAM y red",
+      "language": "PowerShell",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "url": "https://github.com/ehyenmanft/optimizador-pc",
+      "homepage": null,
+      "topics": [],
+      "pushed_at": "2026-11-06T13:07:48Z",
+      "created_at": "2026-11-06T12:51:46Z",
+      "archived": false
+    },
+    {
+      "name": "portafolio",
+      "description": "Portafolio y CV interactivo en forma de red neuronal",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "url": "https://github.com/ehyenmanft/portafolio",
+      "homepage": "https://ehyenmanft.github.io/portafolio/",
+      "topics": [],
+      "pushed_at": "2026-10-28T22:09:05Z",
+      "created_at": "2026-10-28T15:23:16Z",
       "archived": false
     },
     {
