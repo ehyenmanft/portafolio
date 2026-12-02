@@ -568,16 +568,26 @@
     }
 
     // ---------- dibujo del fondo ----------
-    function drawLandscape(t, dt) {
+    function drawLandscape(t, dt, cvMode = false) {
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
       const bg = ctx.createLinearGradient(0, 0, 0, H);
       bg.addColorStop(0, C.sky); bg.addColorStop(1, C.skyLow);
       ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
       stepRain(dt);
       if (rainCv) {
-        ctx.globalAlpha = clamp(.3 + flash * .5);
+        ctx.globalAlpha = cvMode ? .42 : clamp(.3 + flash * .5);
         ctx.drawImage(rainCv, 0, 0, W, H);
         ctx.globalAlpha = 1;
+      }
+      if (cvMode) {
+        const half = Math.min(W * .5, 440), x0 = W * .5 - half, x1 = W * .5 + half;
+        const sc = ctx.createLinearGradient(x0, 0, x1, 0);
+        sc.addColorStop(0, rgba(C.sky, 0));
+        sc.addColorStop(.18, rgba(C.sky, .68));
+        sc.addColorStop(.82, rgba(C.sky, .68));
+        sc.addColorStop(1, rgba(C.sky, 0));
+        ctx.fillStyle = sc; ctx.fillRect(x0, 0, x1 - x0, H);
+        return;
       }
       // bajo la columna de texto la lluvia se apaga, para que se lea
       if (!stacked()) {
@@ -785,6 +795,12 @@
     function frame(t) {
       if (!alive) return;
       const dt = Math.min(.05, (t - lastT) / 1000); lastT = t;
+      if (document.body.classList.contains('cv-mode')) {
+        flash = 0;
+        drawLandscape(t, dt, true);
+        if (alive) rafId = requestAnimationFrame(frame);
+        return;
+      }
       const { target, reveal } = scrollState();
       const ease = REDUCED ? 1 : 1 - Math.pow(.0015, dt);
       cam.x = lerp(cam.x, target.x, ease); cam.y = lerp(cam.y, target.y, ease); cam.k = lerp(cam.k, target.k, ease);
