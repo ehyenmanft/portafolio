@@ -56,7 +56,14 @@
     "ciclon-monitor": "Monitor de ciclones",
     "traductor": "Traductor de voz en vivo",
     "antimalware": "Antimalware",
-    "optimizador-pc": "Optimizador PC"
+    "optimizador-pc": "Optimizador PC",
+    "avionica-md80-presentacion": "Aviónica MD-80"
+  },
+  "repoHomepages": {
+    "monitor-sismico": "https://ehyenmanft.github.io/monitor-sismico/",
+    "ciclon-monitor": "https://ehyenmanft.github.io/ciclon-monitor/",
+    "mobiforce-now": "https://ehyenmanft.github.io/mobiforce-now/",
+    "avionica-md80-presentacion": "https://ehyenmanft.github.io/avionica-md80-presentacion/"
   },
   "repoDescriptions": {
     "kidcut": "Editor de vídeo retro 8-bit para Windows y web, con grabador de pantalla, ecualizador, conversor y voz con anti-acople (KidNoez).",
@@ -71,7 +78,8 @@
           "repos": [
             "kidcut",
             "mobiforce-now",
-            "baratoprimo"
+            "baratoprimo",
+            "avionica-md80-presentacion"
           ]
         },
         {
@@ -92,7 +100,8 @@
         {
           "name": "Three.js / 3D",
           "repos": [
-            "monitor-sismico"
+            "monitor-sismico",
+            "avionica-md80-presentacion"
           ]
         },
         {

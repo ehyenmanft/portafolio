@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const CACHE_KEY = 'gh-cache-v1';
+  const CACHE_KEY = 'gh-cache-v2';
   const CACHE_TTL = 60 * 60 * 1000; // 1 h: la API pública de GitHub permite 60 peticiones/hora
   // la página es animada por diseño (lo pidió el dueño). Con "reducir movimiento" del sistema no se apaga:
   // se suaviza (sin destellos de pantalla, desplazamientos cortos y sin desenfoque)
@@ -122,10 +122,10 @@
     // repos públicos de GitHub más los proyectos que no viven en un repo público
     const hidden = new Set((P.hiddenRepos || []).map(s => s.toLowerCase()));
     const featured = (P.featuredRepos || []).map(s => s.toLowerCase());
-    const notes = P.repoDescriptions || {}, names = P.repoNames || {};
+    const notes = P.repoDescriptions || {}, names = P.repoNames || {}, homepages = P.repoHomepages || {};
     const extra = (P.extraProjects || []).map(x => ({ stars: 0, fork: false, archived: false, topics: [], extra: true, ...x }));
     const repos = [...G.repos.filter(r => !extra.some(x => x.name === r.name)), ...extra]
-      .map(r => ({ ...r, description: notes[r.name] || r.description || '', title: r.title || names[r.name] || prettyName(r.name) }))
+      .map(r => ({ ...r, description: notes[r.name] || r.description || '', title: r.title || names[r.name] || prettyName(r.name), homepage: homepages[r.name] || r.homepage || '' }))
       .filter(r => !r.fork && !r.archived && !hidden.has(r.name.toLowerCase()))
       .sort((a, b) => {
         const fa = featured.indexOf(a.name.toLowerCase()), fb = featured.indexOf(b.name.toLowerCase());
@@ -723,12 +723,16 @@
     sections: [], tops: [], hubIndex: {},
     build(graph, P) {
       const item = (n, sub) => `<li><button type="button" class="item" data-node="${esc(n.id)}"><b>${esc(n.label)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</button></li>`;
+      const projectItem = n => {
+        const r = n.data.repo, sub = brief(r.description);
+        return `<li><button type="button" class="item" data-node="${esc(n.id)}"><b>${esc(n.label)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</button>${r.homepage ? `<a class="item-link" href="${esc(r.homepage)}" target="_blank" rel="noopener">↗ ${esc(bare(r.homepage))}</a>` : ''}</li>`;
+      };
       const inline = list => `<ul class="inline">${list.map(n => item(n)).join('')}</ul>`;
       const extraCount = graph.repos.filter(r => r.extra).length;
       const body = {
         about: h => `<h2>Sobre mí</h2><p>${esc(P.bio)}</p>${inline(h.children.filter(c => c.id !== 'about:loc'))}`,
         projects: h => `<h2>Proyectos</h2><p>${plural(graph.repos.length - extraCount, 'repositorio público', 'repositorios públicos')} leídos en vivo desde GitHub${extraCount ? ', más el trabajo que no vive en un repositorio público' : ''}.</p>
-          <ul class="items">${h.children.map(n => item(n, brief(n.data.repo.description))).join('')}</ul>`,
+          <ul class="items">${h.children.map(projectItem).join('')}</ul>`,
         langs: h => `<h2>Lenguajes</h2><p>Contados a partir de mis proyectos.</p>
           <ul class="items">${h.children.map(n => item(n, plural(n.data.count, 'proyecto', 'proyectos'))).join('')}</ul>`,
         skills: h => `<h2>Habilidades</h2><p>Agrupadas por área. Cada una se conecta con los proyectos donde la usé.</p>
@@ -989,7 +993,7 @@
         const code = r.url && /github\.com/.test(r.url);
         return `<p class="branch">Proyecto</p><h2>${esc(r.title)}</h2>
           ${r.description ? `<p>${esc(r.description)}</p>` : ''}
-          ${facts([['Lenguaje', r.language || ''], ['Estrellas', r.extra ? '' : r.stars], ['Actualizado', r.pushed_at ? ago(r.pushed_at) : ''], ['Temas', r.topics.join(', ')]])}
+          ${facts([['Lenguaje', r.language || ''], ['Web', r.homepage ? bare(r.homepage) : ''], ['Estrellas', r.extra ? '' : r.stars], ['Actualizado', r.pushed_at ? ago(r.pushed_at) : ''], ['Temas', r.topics.join(', ')]])}
           ${skills.length ? `<p>Habilidades que usa:</p>${nodeList(skills)}` : ''}
           <div class="actions">${r.homepage ? linkBtn(`Abrir ${r.title}`, r.homepage) : ''}${code ? linkBtn('Ver código', r.url, !!r.homepage) : ''}</div>`;
       }

@@ -32,7 +32,7 @@ Todo está en `data/profile.json`:
 
 - `skills`: grupos de habilidades; `repos` crea las sinapsis hacia esos proyectos.
 - `featuredRepos`: proyectos que salen primero y más grandes. `hiddenRepos`: repos que no se muestran.
-- `repoDescriptions`: descripción que reemplaza la de GitHub. `repoNames`: nombre con el que se muestra cada repo.
+- `repoDescriptions`: descripción que reemplaza la de GitHub. `repoNames`: nombre con el que se muestra cada repo. `repoHomepages`: URL funcional (GitHub Pages o dominio propio) de cada repo cuando no viene en GitHub.
 - `extraProjects`: proyectos que no están en un repo público (por ejemplo BaratoPrimo o los bots de Telegram), con `name`, `title`, `description`, `language` y `homepage`.
 - `avatar`: deja vacío para usar la foto de GitHub, o pon la URL de otra imagen.
 
