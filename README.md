@@ -10,13 +10,14 @@ Sitio estático (HTML + CSS + JS con Canvas 2D y GSAP desde CDN), sin compilaci�
 |---|---|
 | Foto, repos, lenguajes, estrellas, fechas | API pública de GitHub, **en vivo** al abrir la página (caché de 1 h en el navegador) |
 | Copia de respaldo si la API falla | `data/github.json` |
-| Bio, habilidades, experiencia, formación, redes | `data/profile.json` |
+| Bio, habilidades, experiencia, formación, redes (español) | `data/profile.json` |
+| Versión en inglés del contenido | `data/profile.en.json` |
 
 LinkedIn e Instagram no ofrecen una API pública para leer perfiles desde una web estática, así que la experiencia y la formación se copian a mano en `data/profile.json`.
 
 ## Editar el contenido
 
-Todo está en `data/profile.json`:
+Todo está en `data/profile.json` (y su equivalente en inglés en `data/profile.en.json`; también puedes abrir la web directamente en inglés con `?lang=en` o usando el selector `ES | EN` del cintillo superior):
 
 - `links`: pon tu URL de LinkedIn en la entrada `"LinkedIn"` (las entradas con `url` vacía no se muestran).
 - `experience` / `education`: añade entradas así:

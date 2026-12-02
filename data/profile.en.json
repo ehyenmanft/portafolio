@@ -1,0 +1,346 @@
+{
+  "headline": "AI & Web3 Developer",
+  "bio": "Coming from nearly twenty years of customer support and sales at Bancaribe, Ferretería EPA, and the Caracas Commodity Exchange, I now build with AI, Web3, and automation: a point-of-sale system with a live price radar, a real-time voice translator, earthquake and cyclone monitors, AI-powered Telegram bots, and Windows desktop utilities.",
+  "interests": [
+    "Video games",
+    "Programming",
+    "Crypto & NFTs",
+    "Open data"
+  ],
+  "repoNames": {
+    "monitor-sismico": "Seismic Monitor",
+    "kidcut": "KidCut",
+    "pdfamd": "PDFaMD",
+    "mobiforce-now": "MobiForce Now",
+    "escaner-redes": "Network Scanner",
+    "ciclon-monitor": "Cyclone Monitor",
+    "traductor": "Live Voice Translator",
+    "antimalware": "Antimalware",
+    "optimizador-pc": "PC Optimizer",
+    "avionica-md80-presentacion": "MD-80 Avionics"
+  },
+  "repoDescriptions": {
+    "avionica-md80-presentacion": "MD-80 Avionics Technical Course (40h · 99 slides) — 16:9 Web Editor, PPTX/HTML/PDF Exporter, and Blender-style interactive 3D viewer.",
+    "kidcut": "8-bit retro video editor for Windows and web, featuring a screen recorder, 5-band equalizer, format converter, and echo-cancelled voice tool (KidNoez).",
+    "traductor": "Real-time voice translator for PC games and desktop apps on Windows. Captures game or Discord audio, transcribes live with Deepgram nova-3, Groq, or local faster-whisper, translates instantly, and displays subtitles in a translucent HUD-style overlay with click-through mode, global hotkeys, session history, and a lightweight AWS client variant.",
+    "escaner-redes": "Local network device scanner for Windows (Python + tkinter).",
+    "antimalware": "Windows antimalware with a custom engine: public signatures, self-learning heuristics, and a real-time detector.",
+    "optimizador-pc": "Optimizer for Windows 10/11 with a floating CPU, RAM, and network widget.",
+    "ciclon-monitor": "Real-time tropical cyclone, hurricane, and weather event monitor focused on Venezuela and the Caribbean.",
+    "mobiforce-now": "MobiForce Now: Android GeForce NOW launcher recreation with a translucent touch gamepad, PWA support, and library sync.",
+    "monitor-sismico": "Real-time global seismic monitoring web dashboard: interactive 3D globe powered by USGS and FUNVISIS (Venezuela) open data, with zero server dependencies.",
+    "pdfamd": "Converts PDFs to Markdown and plain text while preserving headings, lists, tables, and images. Includes built-in OCR and a Windows desktop app."
+  },
+  "skills": [
+    {
+      "group": "Web",
+      "items": [
+        {
+          "name": "JavaScript",
+          "repos": [
+            "kidcut",
+            "mobiforce-now",
+            "baratoprimo",
+            "avionica-md80-presentacion"
+          ]
+        },
+        {
+          "name": "HTML & CSS",
+          "repos": [
+            "monitor-sismico",
+            "ciclon-monitor"
+          ]
+        },
+        {
+          "name": "PWA",
+          "repos": [
+            "monitor-sismico",
+            "mobiforce-now",
+            "baratoprimo"
+          ]
+        },
+        {
+          "name": "Three.js / 3D",
+          "repos": [
+            "monitor-sismico",
+            "avionica-md80-presentacion"
+          ]
+        },
+        {
+          "name": "Dashboards",
+          "repos": [
+            "ciclon-monitor",
+            "monitor-sismico",
+            "baratoprimo"
+          ]
+        },
+        {
+          "name": "Supabase & PostgreSQL",
+          "repos": [
+            "baratoprimo"
+          ]
+        },
+        {
+          "name": "Maps & Geolocation",
+          "repos": [
+            "baratoprimo",
+            "monitor-sismico"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Desktop",
+      "items": [
+        {
+          "name": "Electron + Vite",
+          "repos": [
+            "kidcut"
+          ]
+        },
+        {
+          "name": "Python (tkinter & PyQt6)",
+          "repos": [
+            "escaner-redes",
+            "pdfamd",
+            "traductor",
+            "antimalware"
+          ]
+        },
+        {
+          "name": "Windows .exe Apps",
+          "repos": [
+            "kidcut",
+            "pdfamd",
+            "escaner-redes"
+          ]
+        },
+        {
+          "name": "PowerShell & WPF",
+          "repos": [
+            "optimizador-pc"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Artificial Intelligence",
+      "items": [
+        {
+          "name": "AI Telegram Bots",
+          "repos": [
+            "bots-telegram-ia"
+          ]
+        },
+        {
+          "name": "Real-time Speech-to-Text",
+          "repos": [
+            "traductor"
+          ]
+        },
+        {
+          "name": "Machine Translation",
+          "repos": [
+            "traductor"
+          ]
+        },
+        {
+          "name": "OCR",
+          "repos": [
+            "pdfamd"
+          ]
+        },
+        {
+          "name": "Prompt Engineering",
+          "repos": [
+            "bots-telegram-ia"
+          ]
+        },
+        {
+          "name": "n8n Automation",
+          "repos": []
+        }
+      ]
+    },
+    {
+      "group": "Data & Media",
+      "items": [
+        {
+          "name": "Video & Audio",
+          "repos": [
+            "kidcut",
+            "traductor"
+          ]
+        },
+        {
+          "name": "Open Data APIs",
+          "repos": [
+            "monitor-sismico",
+            "ciclon-monitor"
+          ]
+        },
+        {
+          "name": "Local Networks",
+          "repos": [
+            "escaner-redes"
+          ]
+        },
+        {
+          "name": "PDF Documents",
+          "repos": [
+            "pdfamd"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "System & Security",
+      "items": [
+        {
+          "name": "Malware Detection",
+          "repos": [
+            "antimalware"
+          ]
+        },
+        {
+          "name": "Windows Optimization",
+          "repos": [
+            "optimizador-pc"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Web3",
+      "items": [
+        {
+          "name": "Blockchain & BNB Chain",
+          "repos": []
+        },
+        {
+          "name": "Crypto & NFTs",
+          "repos": []
+        }
+      ]
+    },
+    {
+      "group": "Languages",
+      "items": [
+        {
+          "name": "Native Spanish",
+          "repos": []
+        },
+        {
+          "name": "English C2",
+          "repos": []
+        }
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "role": "Communications & Logistics Manager",
+      "org": "NanoPower VE, C.A.",
+      "period": "Nov 2024 – present",
+      "place": "Caracas"
+    },
+    {
+      "role": "Assistant to the CEO",
+      "org": "NanoPower VE, C.A.",
+      "period": "Nov 2024 – Apr 2025",
+      "description": "Direct support to executive leadership and operations (COO)."
+    },
+    {
+      "role": "Customer Support Manager",
+      "org": "CCSCEX, Caracas Commodity Exchange",
+      "period": "Nov 2021 – Nov 2024",
+      "place": "Caracas"
+    },
+    {
+      "role": "Commercial Sales Advisor",
+      "org": "Ferretería EPA",
+      "period": "Oct 2009 – Jun 2019",
+      "place": "Caracas"
+    },
+    {
+      "role": "Contact Center Specialist",
+      "org": "Bancaribe",
+      "period": "Jun 2007 – Oct 2008",
+      "place": "Caracas"
+    },
+    {
+      "role": "Administrative Assistant",
+      "org": "Bancaribe",
+      "period": "Jun 2005 – Jun 2007",
+      "place": "Caracas"
+    }
+  ],
+  "education": [
+    {
+      "title": "Data Processing",
+      "school": "Platzi",
+      "period": "2022"
+    },
+    {
+      "title": "Business Administration & Management",
+      "school": "Universidad Central de Venezuela",
+      "period": "2004"
+    }
+  ],
+  "extraProjects": [
+    {
+      "name": "baratoprimo",
+      "title": "BaratoPrimo",
+      "language": "JavaScript",
+      "url": "https://baratoprimo.com",
+      "homepage": "https://baratoprimo.com",
+      "description": "Venezuelan digital ecosystem connecting a point-of-sale and inventory suite for merchants with a public directory and real-time geolocated price radar. Grocery stores, pharmacies, and shops manage sales with the daily-synced official BCV exchange rate, multi-currency inventory with stock ledger, VAT and QR invoicing, 58/80 mm receipts, and WhatsApp Business-style roles and hours; citizens compare prices in USD and bolívares on a map with directions and order via WhatsApp. Built with vanilla HTML, CSS, and JavaScript, an installable PWA, and Supabase.",
+      "topics": [
+        "pos",
+        "inventory",
+        "bcv",
+        "pwa",
+        "supabase",
+        "venezuela"
+      ]
+    },
+    {
+      "name": "bots-telegram-ia",
+      "title": "AI Telegram Bots",
+      "language": "",
+      "url": "",
+      "homepage": "",
+      "description": "Custom-built AI-powered Telegram bots tailored to business workflows.",
+      "topics": [
+        "telegram",
+        "ai"
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "title": "BNB Chain Developer",
+      "school": "Binance Academy"
+    },
+    {
+      "title": "Cryptocurrency Deep Dive"
+    },
+    {
+      "title": "Digital Economy: Bitcoin & Cryptocurrencies"
+    },
+    {
+      "title": "Low-code Automations with n8n"
+    },
+    {
+      "title": "Artificial Intelligence for Content Marketing"
+    },
+    {
+      "title": "EF SET English Certificate 78/100 (C2 Proficient)",
+      "school": "EF SET"
+    }
+  ],
+  "video": {
+    "title": "Sneak peek: my tools running on my PC",
+    "text": "A quick look at how my Windows .exe apps, live voice translator, and other tools run on my PC."
+  }
+}

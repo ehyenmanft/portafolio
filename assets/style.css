@@ -90,6 +90,18 @@ body.cv-mode #sky, body.cv-mode #story { display: none; }
 }
 #cv-toggle:hover { border-color: var(--color-mist); }
 #cv-toggle[aria-pressed="true"] { background: var(--color-glow); color: var(--color-on-sodium); border-color: var(--color-glow); }
+.lang-switch {
+  display: inline-flex; align-items: stretch; border: 1px solid var(--color-rule);
+  border-radius: 4px; overflow: hidden; min-height: 40px;
+}
+.lang-switch button {
+  border: 0; background: none; padding: 0 10px; cursor: pointer;
+  font: 600 13px/1 var(--font-display); color: var(--color-mist);
+}
+.lang-switch button:hover { color: var(--color-ink); }
+.lang-switch button[aria-pressed="true"] {
+  background: var(--color-glow); color: var(--color-on-sodium);
+}
 
 /* ---------- recorrido ---------- */
 main { position: relative; z-index: 1; pointer-events: none; }
@@ -265,8 +277,13 @@ main { position: relative; z-index: 1; pointer-events: none; }
 
 /* ---------- móvil y tableta vertical: la red arriba, el texto debajo ---------- */
 @media (max-width: 760px), (max-width: 1100px) and (orientation: portrait) {
+  .topbar { gap: 10px; }
+  .nav { gap: 8px; }
   .nav a { display: none; }
   .wordmark { font-size: 17px; }
+  .lang-switch { min-height: 36px; }
+  .lang-switch button { padding: 0 8px; font-size: 12px; }
+  #cv-toggle { min-height: 36px; padding: 0 12px; font-size: 13px; }
   .chapter { align-items: flex-start; padding: 58vh 0 56px; padding-top: 58svh; }
   .copy {
     padding: 48px 16px 24px;
@@ -287,6 +304,7 @@ main { position: relative; z-index: 1; pointer-events: none; }
   .cv-skills { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .cv-skills dd { margin-bottom: 10px; }
 }
+@media (max-width: 480px) { .wordmark .handle { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

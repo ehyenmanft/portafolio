@@ -3,14 +3,183 @@
 
   const CACHE_KEY = 'gh-cache-v2';
   const CACHE_TTL = 60 * 60 * 1000; // 1 h: la API pública de GitHub permite 60 peticiones/hora
+  const LANG_KEY = 'portfolio-lang';
   // la página es animada por diseño (lo pidió el dueño). Con "reducir movimiento" del sistema no se apaga:
   // se suaviza (sin destellos de pantalla, desplazamientos cortos y sin desenfoque)
   const REDUCED = false;
   const CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const BRANCH_LABEL = {
-    about: 'Sobre mí', projects: 'Proyectos', langs: 'Lenguajes',
-    skills: 'Habilidades', career: 'Experiencia', social: 'Contacto',
+  const I18N = {
+    es: {
+      title: 'James Aranda (ehyenma.nft): desarrollador de IA y Web3',
+      metaDesc: 'Portafolio de James Aranda (ehyenma.nft), desarrollador de IA y Web3 en La Guaira, Venezuela: proyectos, habilidades y contacto.',
+      skip: 'Saltar al contenido',
+      navLabel: 'Secciones',
+      navProjects: 'Proyectos',
+      navSkills: 'Habilidades',
+      navContact: 'Contacto',
+      langLabel: 'Idioma',
+      closePanel: 'Cerrar detalle',
+      branches: {
+        about: 'Sobre mí', projects: 'Proyectos', langs: 'Lenguajes',
+        skills: 'Habilidades', career: 'Experiencia', social: 'Contacto',
+      },
+      cmd: {
+        about: './sobre-mí', projects: './proyectos', langs: './lenguajes',
+        skills: './habilidades', career: './experiencia', social: './contacto',
+        final: './conectar --todo', demo: './sneak-peek',
+      },
+      justNow: 'justo ahora',
+      aboutLocText: 'Donde vivo y trabajo.',
+      aboutInterestText: 'Algo que me interesa, dentro y fuera del código.',
+      careerWork: 'Trabajo',
+      careerEdu: 'Formación',
+      careerCert: 'Certificaciones',
+      careerLinkedin: 'Perfil de LinkedIn',
+      introLede: city => `Hago herramientas que resuelven cosas concretas, desde ${city}.`,
+      viewProjects: 'Ver proyectos',
+      viewCV: 'Ver CV',
+      emailMe: 'Escribirme',
+      projectsCopy: (pub, hasExtra) => `${plural(pub, 'repositorio público', 'repositorios públicos')} leídos en vivo desde GitHub${hasExtra ? ', más el trabajo que no vive en un repositorio público' : ''}.`,
+      langsCopy: 'Contados a partir de mis proyectos.',
+      projectWord: ['proyecto', 'proyectos'],
+      skillsCopy: 'Agrupadas por área. Cada una se conecta con los proyectos donde la usé.',
+      careerCopy: li => `De la atención al cliente en banca y comercio a la tecnología financiera${li ? `; el detalle está en ${li}` : ''}.`,
+      socialCopy: 'La forma más rápida de hablar conmigo es por correo.',
+      finalTitle: 'Así se conecta todo',
+      finalCopy: 'Cada proyecto está unido a su lenguaje y a las habilidades que usa. Pasa el cursor o toca un punto para ver el detalle.',
+      videoPlayLabel: title => `Reproducir el vídeo: ${title}`,
+      videoPlayBtn: '▶ reproducir',
+      watchOnYouTube: 'Ver en YouTube',
+      colophon: (year, name, alias) => `© ${year} ${name}${alias ? ` (${alias})` : ''}. Proyectos leídos en vivo desde GitHub.`,
+      branchHub: 'Rama',
+      rootHandle: 'Usuario',
+      rootLoc: 'Ubicación',
+      rootProjects: 'Proyectos',
+      rootSince: 'En GitHub desde',
+      projectLabel: 'Proyecto',
+      langLabelFact: 'Lenguaje',
+      webLabel: 'Web',
+      starsLabel: 'Estrellas',
+      updatedLabel: 'Actualizado',
+      topicsLabel: 'Temas',
+      skillsUsed: 'Habilidades que usa:',
+      openItem: title => `Abrir ${title}`,
+      viewCode: 'Ver código',
+      langLead: count => `Lenguaje principal en ${plural(count, 'proyecto', 'proyectos')}:`,
+      skillBranch: group => `Habilidad de ${group.toLowerCase()}`,
+      usedIn: 'La usé en:',
+      exploringSkill: 'Un área que sigo explorando por mi cuenta.',
+      certLabel: 'Certificación',
+      eduLabel: 'Formación',
+      expLabel: 'Experiencia',
+      whereLabel: 'Dónde',
+      whenLabel: 'Cuándo',
+      placeLabel: 'Lugar',
+      moreInfo: 'Más información',
+      contactLabel: 'Contacto',
+      sendEmail: 'Escribir correo',
+      photoAlt: name => `Foto de ${name}`,
+      headlineIn: (headline, loc) => `${headline} en ${loc}`,
+      printPdf: 'Imprimir o guardar PDF',
+      cvProfile: 'Perfil',
+      cvExperience: 'Experiencia',
+      cvProjects: 'Proyectos',
+      cvSkills: 'Habilidades',
+      cvEducation: 'Formación',
+      cvCertifications: 'Certificaciones',
+      cvInterests: 'Intereses',
+      bootStart: 'iniciando terminal…',
+      bootReading: user => `leyendo github.com/${user}…`,
+      bootFound: count => `${plural(count, 'proyecto encontrado', 'proyectos encontrados')}`,
+      bootPower: 'encendiendo la red…',
+      loadError: msg => `No se pudo cargar el portafolio: ${msg}. Recarga la página para intentarlo de nuevo.`,
+    },
+    en: {
+      title: 'James Aranda (ehyenma.nft): AI & Web3 Developer',
+      metaDesc: 'Portfolio of James Aranda (ehyenma.nft), AI & Web3 developer in La Guaira, Venezuela: projects, skills, and contact.',
+      skip: 'Skip to content',
+      navLabel: 'Sections',
+      navProjects: 'Projects',
+      navSkills: 'Skills',
+      navContact: 'Contact',
+      langLabel: 'Language',
+      closePanel: 'Close details',
+      branches: {
+        about: 'About', projects: 'Projects', langs: 'Languages',
+        skills: 'Skills', career: 'Experience', social: 'Contact',
+      },
+      cmd: {
+        about: './about', projects: './projects', langs: './languages',
+        skills: './skills', career: './experience', social: './contact',
+        final: './connect --all', demo: './sneak-peek',
+      },
+      justNow: 'just now',
+      aboutLocText: 'Where I live and work.',
+      aboutInterestText: 'Something I am into, inside and outside code.',
+      careerWork: 'Work',
+      careerEdu: 'Education',
+      careerCert: 'Certifications',
+      careerLinkedin: 'LinkedIn Profile',
+      introLede: city => `I build tools that solve concrete problems, from ${city}.`,
+      viewProjects: 'View projects',
+      viewCV: 'View CV',
+      emailMe: 'Email me',
+      projectsCopy: (pub, hasExtra) => `${plural(pub, 'public repository', 'public repositories')} fetched live from GitHub${hasExtra ? ', plus work outside a public repository' : ''}.`,
+      langsCopy: 'Counted across my projects.',
+      projectWord: ['project', 'projects'],
+      skillsCopy: 'Grouped by area. Each skill links to the projects where I used it.',
+      careerCopy: li => `From customer support in banking and retail to fintech${li ? `; full details on ${li}` : ''}.`,
+      socialCopy: 'The fastest way to reach me is by email.',
+      finalTitle: 'How everything connects',
+      finalCopy: 'Each project is linked to its language and the skills behind it. Hover or tap a node to inspect the details.',
+      videoPlayLabel: title => `Play video: ${title}`,
+      videoPlayBtn: '▶ play',
+      watchOnYouTube: 'Watch on YouTube',
+      colophon: (year, name, alias) => `© ${year} ${name}${alias ? ` (${alias})` : ''}. Projects fetched live from GitHub.`,
+      branchHub: 'Branch',
+      rootHandle: 'Handle',
+      rootLoc: 'Location',
+      rootProjects: 'Projects',
+      rootSince: 'On GitHub since',
+      projectLabel: 'Project',
+      langLabelFact: 'Language',
+      webLabel: 'Web',
+      starsLabel: 'Stars',
+      updatedLabel: 'Updated',
+      topicsLabel: 'Topics',
+      skillsUsed: 'Skills used:',
+      openItem: title => `Open ${title}`,
+      viewCode: 'View code',
+      langLead: count => `Primary language in ${plural(count, 'project', 'projects')}:`,
+      skillBranch: group => `${group} skill`,
+      usedIn: 'Used in:',
+      exploringSkill: 'An area I keep exploring on my own.',
+      certLabel: 'Certification',
+      eduLabel: 'Education',
+      expLabel: 'Experience',
+      whereLabel: 'Where',
+      whenLabel: 'When',
+      placeLabel: 'Location',
+      moreInfo: 'More info',
+      contactLabel: 'Contact',
+      sendEmail: 'Send email',
+      photoAlt: name => `Photo of ${name}`,
+      headlineIn: (headline, loc) => `${headline} in ${loc}`,
+      printPdf: 'Print or save PDF',
+      cvProfile: 'Profile',
+      cvExperience: 'Experience',
+      cvProjects: 'Projects',
+      cvSkills: 'Skills',
+      cvEducation: 'Education',
+      cvCertifications: 'Certifications',
+      cvInterests: 'Interests',
+      bootStart: 'starting terminal…',
+      bootReading: user => `reading github.com/${user}…`,
+      bootFound: count => `${plural(count, 'project found', 'projects found')}`,
+      bootPower: 'powering up the network…',
+      loadError: msg => `Could not load portfolio: ${msg}. Reload the page to try again.`,
+    },
   };
   const PHOTO_R = 56;     // radio del retrato de origen (unidades de mundo)
   const HUB_DIST = 430;   // distancia retrato → rama
@@ -23,7 +192,7 @@
       C[k.replace(/-(\w)/g, (_, c) => c.toUpperCase())] = cs.getPropertyValue(`--color-${k}`).trim();
     }
     C.title = {};
-    for (const b of Object.keys(BRANCH_LABEL)) C.title[b] = cs.getPropertyValue(`--title-${b}-2`).trim();
+    for (const b of Object.keys(I18N.es.branches)) C.title[b] = cs.getPropertyValue(`--title-${b}-2`).trim();
     C.display = cs.getPropertyValue('--font-display').trim();
   }
 
@@ -37,12 +206,20 @@
     get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* sin almacenamiento */ } },
   };
-  const rtf = new Intl.RelativeTimeFormat('es', { numeric: 'auto' });
+  const urlLang = new URLSearchParams(location.search).get('lang');
+  const savedLang = store.get(LANG_KEY);
+  let LANG = urlLang === 'en' || urlLang === 'es' ? urlLang : (savedLang === 'en' || savedLang === 'es' ? savedLang : 'es');
+  const T = () => I18N[LANG];
+
+  const rtfMap = {
+    es: new Intl.RelativeTimeFormat('es', { numeric: 'auto' }),
+    en: new Intl.RelativeTimeFormat('en', { numeric: 'auto' }),
+  };
   function ago(iso) {
     const s = (new Date(iso) - Date.now()) / 1000;
     const units = [['year', 31536000], ['month', 2592000], ['week', 604800], ['day', 86400], ['hour', 3600], ['minute', 60]];
-    for (const [u, sec] of units) if (Math.abs(s) >= sec) return rtf.format(Math.round(s / sec), u);
-    return 'justo ahora';
+    for (const [u, sec] of units) if (Math.abs(s) >= sec) return rtfMap[LANG].format(Math.round(s / sec), u);
+    return T().justNow;
   }
   const prettyName = n => n.replace(/[-_]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
   // resumen de una línea para la lista: primera frase, cortada en una palabra si es larga
@@ -111,13 +288,14 @@
     };
     const cross = (a, b) => { if (byId.has(a) && byId.has(b)) links.push({ a: byId.get(a), b: byId.get(b), kind: 'cross' }); };
 
+    const t = T();
     const root = add({ id: 'root', type: 'root', depth: 0, branch: 'root', label: P.name, data: { kind: 'root' } });
-    const hub = key => add({ id: `hub:${key}`, type: 'hub', depth: 1, branch: key, label: BRANCH_LABEL[key], data: { kind: 'hub' } }, root);
+    const hub = key => add({ id: `hub:${key}`, type: 'hub', depth: 1, branch: key, label: t.branches[key], data: { kind: 'hub' } }, root);
     const child = (parent, n) => add({ type: 'leaf', depth: parent.depth + 1, branch: parent.branch, ...n }, parent);
 
     const about = hub('about');
-    if (P.location) child(about, { id: 'about:loc', label: P.location, data: { kind: 'text', title: P.location, text: 'Donde vivo y trabajo.' } });
-    for (const i of P.interests || []) child(about, { id: `about:${i}`, label: i, data: { kind: 'text', title: i, text: 'Algo que me interesa, dentro y fuera del código.' } });
+    if (P.location) child(about, { id: 'about:loc', label: P.location, data: { kind: 'text', title: P.location, text: t.aboutLocText } });
+    for (const i of P.interests || []) child(about, { id: `about:${i}`, label: i, data: { kind: 'text', title: i, text: t.aboutInterestText } });
 
     // repos públicos de GitHub más los proyectos que no viven en un repo público
     const hidden = new Set((P.hiddenRepos || []).map(s => s.toLowerCase()));
@@ -168,10 +346,10 @@
         const sub = child(career, { id: `cg:${key}`, type: 'sub', label, data: { kind: 'group' } });
         list.forEach((j, i) => child(sub, make(j, i)));
       };
-      group('work', 'Trabajo', P.experience, (j, i) => ({ id: `job:${i}`, label: j.role, data: { kind: 'job', job: j } }));
-      group('edu', 'Formación', P.education, (j, i) => ({ id: `edu:${i}`, label: j.title, data: { kind: 'job', job: j, edu: true } }));
-      group('cert', 'Certificaciones', P.certifications, (j, i) => ({ id: `cert:${i}`, label: j.title, data: { kind: 'job', job: j, cert: true } }));
-      if (linkedin && !P.experience?.length) child(career, { id: 'career:linkedin', label: 'Perfil de LinkedIn', data: { kind: 'link', link: linkedin } });
+      group('work', t.careerWork, P.experience, (j, i) => ({ id: `job:${i}`, label: j.role, data: { kind: 'job', job: j } }));
+      group('edu', t.careerEdu, P.education, (j, i) => ({ id: `edu:${i}`, label: j.title, data: { kind: 'job', job: j, edu: true } }));
+      group('cert', t.careerCert, P.certifications, (j, i) => ({ id: `cert:${i}`, label: j.title, data: { kind: 'job', job: j, cert: true } }));
+      if (linkedin && !P.experience?.length) child(career, { id: 'career:linkedin', label: t.careerLinkedin, data: { kind: 'link', link: linkedin } });
     }
 
     const socialLinks = (P.links || []).filter(l => l.url);
@@ -602,8 +780,10 @@
     }
 
     // ---------- bucle ----------
+    let alive = true, rafId = 0, focusTimer = 0;
     let nextAmbient = 0;
     function frame(t) {
+      if (!alive) return;
       const dt = Math.min(.05, (t - lastT) / 1000); lastT = t;
       const { target, reveal } = scrollState();
       const ease = REDUCED ? 1 : 1 - Math.pow(.0015, dt);
@@ -662,7 +842,7 @@
       for (const n of graph.nodes) if (n.type !== 'root') drawNode(n);
       drawPhoto(t);
       drawLabels();
-      requestAnimationFrame(frame);
+      if (alive) rafId = requestAnimationFrame(frame);
     }
 
     // ---------- interacción ----------
@@ -690,13 +870,16 @@
         if (e.grow > .99) strike(e, Math.random() * 120, .8, false);
       }
     }
-    canvas.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') setHover(pick(e.clientX, e.clientY)); });
-    canvas.addEventListener('pointerleave', () => setHover(null));
-    canvas.addEventListener('click', e => {
+    const onMove = e => { if (e.pointerType === 'mouse') setHover(pick(e.clientX, e.clientY)); };
+    const onLeave = () => setHover(null);
+    const onClick = e => {
       const n = pick(e.clientX, e.clientY);
       if (n) { select(n); if (e.pointerType !== 'mouse') setHover(n); }
       else { selected = null; setHover(null); closePanel(); }
-    });
+    };
+    canvas.addEventListener('pointermove', onMove);
+    canvas.addEventListener('pointerleave', onLeave);
+    canvas.addEventListener('click', onClick);
 
     function select(n) {
       selected = n;
@@ -704,24 +887,40 @@
       openPanel(n);
     }
     function focusNode(n) {
+      clearTimeout(focusTimer);
       if (n.type === 'root') { story.goTo(0); select(n); return; }
       if (n.pop < .9) {
         let h = n; while (h.parent && h.parent.type !== 'root') h = h.parent;
         story.goTo(graph.hubs.indexOf(h) + 1);
-        setTimeout(() => select(n), 900);
+        focusTimer = setTimeout(() => { if (alive) select(n); }, 900);
       } else select(n);
     }
 
     addEventListener('resize', resize);
     resize();
-    requestAnimationFrame(frame);
-    return { focusNode, hover: setHover, clearSelection() { selected = null; } };
+    rafId = requestAnimationFrame(frame);
+    return {
+      focusNode,
+      selectNode(n) { selected = n; openPanel(n); },
+      hover: setHover,
+      clearSelection() { selected = null; },
+      destroy() {
+        alive = false;
+        cancelAnimationFrame(rafId);
+        clearTimeout(focusTimer);
+        removeEventListener('resize', resize);
+        canvas.removeEventListener('pointermove', onMove);
+        canvas.removeEventListener('pointerleave', onLeave);
+        canvas.removeEventListener('click', onClick);
+      },
+    };
   }
 
   // ---------- capítulos de texto sobre el cielo ----------
   const story = {
-    sections: [], tops: [], hubIndex: {},
+    sections: [], tops: [], hubIndex: {}, bound: false,
     build(graph, P) {
+      const t = T();
       const item = (n, sub) => `<li><button type="button" class="item" data-node="${esc(n.id)}"><b>${esc(n.label)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</button></li>`;
       const projectItem = n => {
         const r = n.data.repo, sub = brief(r.description);
@@ -730,44 +929,45 @@
       const inline = list => `<ul class="inline">${list.map(n => item(n)).join('')}</ul>`;
       const extraCount = graph.repos.filter(r => r.extra).length;
       const body = {
-        about: h => `<h2>Sobre mí</h2><p>${esc(P.bio)}</p>${inline(h.children.filter(c => c.id !== 'about:loc'))}`,
-        projects: h => `<h2>Proyectos</h2><p>${plural(graph.repos.length - extraCount, 'repositorio público', 'repositorios públicos')} leídos en vivo desde GitHub${extraCount ? ', más el trabajo que no vive en un repositorio público' : ''}.</p>
+        about: h => `<h2>${esc(t.branches.about)}</h2><p>${esc(P.bio)}</p>${inline(h.children.filter(c => c.id !== 'about:loc'))}`,
+        projects: h => `<h2>${esc(t.branches.projects)}</h2><p>${esc(t.projectsCopy(graph.repos.length - extraCount, extraCount > 0))}</p>
           <ul class="items">${h.children.map(projectItem).join('')}</ul>`,
-        langs: h => `<h2>Lenguajes</h2><p>Contados a partir de mis proyectos.</p>
-          <ul class="items">${h.children.map(n => item(n, plural(n.data.count, 'proyecto', 'proyectos'))).join('')}</ul>`,
-        skills: h => `<h2>Habilidades</h2><p>Agrupadas por área. Cada una se conecta con los proyectos donde la usé.</p>
+        langs: h => `<h2>${esc(t.branches.langs)}</h2><p>${esc(t.langsCopy)}</p>
+          <ul class="items">${h.children.map(n => item(n, plural(n.data.count, t.projectWord[0], t.projectWord[1]))).join('')}</ul>`,
+        skills: h => `<h2>${esc(t.branches.skills)}</h2><p>${esc(t.skillsCopy)}</p>
           ${h.children.map(s => `<h3>${esc(s.label)}</h3>${inline(s.children)}`).join('')}`,
         career: h => {
           const li = (P.links || []).find(l => /linkedin/i.test(l.label) && l.url);
+          const liHtml = li ? `<a href="${esc(li.url)}" target="_blank" rel="noopener">LinkedIn</a>` : '';
           const sub = j => [j.org || j.school, j.period].filter(Boolean).join(', ');
-          return `<h2>Experiencia</h2><p>De la atención al cliente en banca y comercio a la tecnología financiera${li ? `; el detalle está en <a href="${esc(li.url)}" target="_blank" rel="noopener">LinkedIn</a>` : ''}.</p>
+          return `<h2>${esc(t.branches.career)}</h2><p>${t.careerCopy(liHtml)}</p>
             ${h.children.map(g => g.type === 'sub'
               ? `<h3>${esc(g.label)}</h3>${g.id === 'cg:cert' ? inline(g.children) : `<ul class="items">${g.children.map(n => item(n, sub(n.data.job))).join('')}</ul>`}`
               : '').join('')}`;
         },
-        social: h => `<h2>Contacto</h2><p>La forma más rápida de hablar conmigo es por correo.</p>
+        social: h => `<h2>${esc(t.branches.social)}</h2><p>${esc(t.socialCopy)}</p>
           <ul class="items">${h.children.map(n => `<li><a class="item" data-node="${esc(n.id)}" href="${esc(n.data.link.url)}" ${/^mailto:/.test(n.data.link.url) ? '' : 'target="_blank" rel="noopener"'}><b>${esc(n.label)}</b><span>${esc(bare(n.data.link.url))}</span></a></li>`).join('')}</ul>`,
       };
       const email = (P.links || []).find(l => /^mailto:/.test(l.url));
-      const colophon = `<p class="colophon">© ${new Date().getFullYear()} ${esc(P.name)}${P.alias ? ` (${esc(P.alias)})` : ''}. Proyectos leídos en vivo desde GitHub.</p>`;
+      const colophon = `<p class="colophon">${esc(t.colophon(new Date().getFullYear(), P.name, P.alias))}</p>`;
       const html = [`
         <section class="chapter intro" data-i="0" id="inicio"><div class="copy">
           <h1>${esc(P.name)}</h1>
           ${P.alias ? `<p class="alias">${esc(P.alias)}</p>` : ''}
-          <p class="lede">Hago herramientas que resuelven cosas concretas, desde ${esc((P.location || 'Venezuela').split(',')[0])}.</p>
+          <p class="lede">${esc(t.introLede((P.location || 'Venezuela').split(',')[0]))}</p>
           <div class="actions">
-            <a class="btn" href="#projects" data-jump="projects">Ver proyectos</a>
-            <button class="btn quiet" type="button" data-cv>Ver CV</button>
+            <a class="btn" href="#projects" data-jump="projects">${esc(t.viewProjects)}</a>
+            <button class="btn quiet" type="button" data-cv>${esc(t.viewCV)}</button>
           </div>
         </div></section>`];
       graph.hubs.forEach((h, i) => html.push(`<section class="chapter" data-i="${i + 1}" data-branch="${h.branch}" id="${h.branch}"><div class="copy">${body[h.branch](h)}</div></section>`));
       html.push(`
         <section class="chapter final" data-i="${graph.hubs.length + 1}"><div class="copy">
-          <h2>Así se conecta todo</h2>
-          <p>Cada proyecto está unido a su lenguaje y a las habilidades que usa. Pasa el cursor o toca un punto para ver el detalle.</p>
+          <h2>${esc(t.finalTitle)}</h2>
+          <p>${esc(t.finalCopy)}</p>
           <div class="actions">
-            ${email ? `<a class="btn" href="${esc(email.url)}">Escribirme</a>` : ''}
-            <button class="btn quiet" type="button" data-cv>Ver CV</button>
+            ${email ? `<a class="btn" href="${esc(email.url)}">${esc(t.emailMe)}</a>` : ''}
+            <button class="btn quiet" type="button" data-cv>${esc(t.viewCV)}</button>
           </div>
           ${P.video ? '' : colophon}
         </div></section>`);
@@ -778,12 +978,12 @@
           <p>${esc(P.video.text)}</p>
           <div class="video-win">
             <div class="term-bar"><span class="term-path">play sneak-peek.mp4</span></div>
-            <button type="button" class="video-play" data-video="${esc(P.video.id)}" aria-label="Reproducir el vídeo: ${esc(P.video.title)}">
+            <button type="button" class="video-play" data-video="${esc(P.video.id)}" aria-label="${esc(t.videoPlayLabel(P.video.title))}">
               <img src="https://i.ytimg.com/vi/${esc(P.video.id)}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
-              <span class="play">▶ reproducir</span>
+              <span class="play">${esc(t.videoPlayBtn)}</span>
             </button>
           </div>
-          <div class="actions"><a class="btn quiet" href="https://youtu.be/${esc(P.video.id)}" target="_blank" rel="noopener">Ver en YouTube</a></div>
+          <div class="actions"><a class="btn quiet" href="https://youtu.be/${esc(P.video.id)}" target="_blank" rel="noopener">${esc(t.watchOnYouTube)}</a></div>
           ${colophon}
         </div></section>`);
       $('#story').innerHTML = html.join('');
@@ -792,31 +992,34 @@
       reveal(this.sections);
       this.hubIndex = Object.fromEntries(graph.hubs.map((h, i) => [h.branch, i + 1]));
 
-      const root = $('#story');
-      root.addEventListener('click', e => {
-        const a = e.target.closest('[data-node]');
-        if (a && a.tagName === 'BUTTON') { e.preventDefault(); scene.focusNode(GRAPH.byId.get(a.dataset.node)); }
-        if (e.target.closest('[data-cv]')) setView('cv');
-        const play = e.target.closest('[data-video]');
-        if (play) {
-          const f = document.createElement('iframe');
-          f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(play.dataset.video)}?autoplay=1&rel=0`;
-          f.title = play.getAttribute('aria-label').replace('Reproducir el vídeo: ', '');
-          f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-          f.allowFullscreen = true;
-          f.className = 'video-frame';
-          play.replaceWith(f);
-        }
-      });
-      // pasar el ratón por el texto ilumina su punto en la red
-      root.addEventListener('pointerover', e => {
-        const a = e.target.closest('[data-node]');
-        if (a) scene.hover(GRAPH.byId.get(a.dataset.node));
-      });
-      root.addEventListener('pointerout', e => {
-        const a = e.target.closest('[data-node]');
-        if (a && !a.contains(e.relatedTarget)) scene.hover(null);
-      });
+      if (!this.bound) {
+        this.bound = true;
+        const root = $('#story');
+        root.addEventListener('click', e => {
+          const a = e.target.closest('[data-node]');
+          if (a && a.tagName === 'BUTTON') { e.preventDefault(); scene.focusNode(GRAPH.byId.get(a.dataset.node)); }
+          if (e.target.closest('[data-cv]')) setView('cv');
+          const play = e.target.closest('[data-video]');
+          if (play) {
+            const f = document.createElement('iframe');
+            f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(play.dataset.video)}?autoplay=1&rel=0`;
+            f.title = play.getAttribute('aria-label').replace(/^.*?: /, '');
+            f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+            f.allowFullscreen = true;
+            f.className = 'video-frame';
+            play.replaceWith(f);
+          }
+        });
+        // pasar el ratón por el texto ilumina su punto en la red
+        root.addEventListener('pointerover', e => {
+          const a = e.target.closest('[data-node]');
+          if (a) scene.hover(GRAPH.byId.get(a.dataset.node));
+        });
+        root.addEventListener('pointerout', e => {
+          const a = e.target.closest('[data-node]');
+          if (a && !a.contains(e.relatedTarget)) scene.hover(null);
+        });
+      }
       this.measure();
     },
     mark(n) {
@@ -838,13 +1041,13 @@
   };
 
   // ---------- títulos como comandos de terminal ----------
-  const CMD = { about: './sobre-mí', projects: './proyectos', langs: './lenguajes', skills: './habilidades', career: './experiencia', social: './contacto' };
   function asCommands(sections) {
+    const cmd = T().cmd;
     for (const sec of sections) {
       const h = sec.querySelector('h1, h2');
       if (!h) continue;
       const label = h.textContent;
-      const text = sec.classList.contains('intro') ? label : sec.classList.contains('final') ? './conectar --todo' : sec.classList.contains('demo') ? './sneak-peek' : CMD[sec.dataset.branch] || label;
+      const text = sec.classList.contains('intro') ? label : sec.classList.contains('final') ? cmd.final : sec.classList.contains('demo') ? cmd.demo : cmd[sec.dataset.branch] || label;
       h.innerHTML = `<span class="sr">${esc(label)}</span><span aria-hidden="true"><span class="ps1">❯</span><span class="cmd">${esc(text)}</span><span class="caret"></span></span>`;
     }
   }
@@ -852,6 +1055,17 @@
   // el texto de un bloque se guarda, se vacía y vuelve a entrar carácter a carácter;
   // en la posición del cursor parpadea un dígito binario
   const pending = new Map();
+  const typeTimers = new Set();
+  const later = (fn, ms) => {
+    const id = setTimeout(() => { typeTimers.delete(id); fn(); }, ms);
+    typeTimers.add(id);
+    return id;
+  };
+  function clearTyping() {
+    for (const id of typeTimers) clearTimeout(id);
+    typeTimers.clear();
+    pending.clear();
+  }
   // los textos nacen en binario: cada carácter aún no escrito es un 0 o un 1 que parpadea
   const toBits = t => t.replace(/\S/g, () => (Math.random() < .5 ? '0' : '1'));
   function prepType(el) {
@@ -873,6 +1087,7 @@
       const t0 = performance.now();
       // temporizadores y no fotogramas: el tecleo nunca se queda a medias con la pestaña en segundo plano
       (function step() {
+        if (!el.isConnected) { done(); return; }
         const typedCount = Math.floor((performance.now() - t0) / 1000 * cps);
         let budget = typedCount;
         for (const [n, full] of nodes) {
@@ -880,7 +1095,7 @@
           n.nodeValue = full.slice(0, k) + toBits(full.slice(k));
           budget -= full.length;
         }
-        if (typedCount < total) setTimeout(step, 30);
+        if (typedCount < total) later(step, 30);
         else { nodes.forEach(([n, full]) => { n.nodeValue = full; }); el.classList.remove('typing'); done(); }
       })();
     });
@@ -891,8 +1106,9 @@
     sec.dataset.typed = '1';
     const cmd = sec.querySelector('.cmd');
     if (cmd) await type(cmd, clamp(cmd.dataset.len * .055, .35, .9));
+    if (!sec.isConnected) return;
     sec.querySelectorAll('.tp').forEach((b, i) => {
-      setTimeout(() => type(b, clamp(b.dataset.len / 160, .25, .9)), i * 110);
+      later(() => type(b, clamp(b.dataset.len / 160, .25, .9)), i * 110);
     });
   }
 
@@ -918,7 +1134,7 @@
       const to = { opacity: 1, x: 0, filter: 'blur(0px)', '--m': '100%', ease: 'power3.out', stagger: .05 };
       if (i === 0) {
         gsap.fromTo(parts, from, { ...to, duration: 1.1, delay: .15 });
-        setTimeout(() => typeChapter(sec), 250);
+        later(() => typeChapter(sec), 250);
       } else {
         gsap.fromTo(parts, from, { ...to, scrollTrigger: { trigger: sec, start: 'top 92%', end: 'top 50%', scrub: .6 } });
         ScrollTrigger.create({ trigger: sec, start: 'top 78%', once: true, onEnter: () => typeChapter(sec) });
@@ -927,14 +1143,15 @@
   }
 
   // ---------- panel de detalle ----------
-  let scene, GRAPH, PROFILE, GH;
+  let scene, GRAPH, PROFILE, GH, activeNodeId = null;
+  const PROFILES = { es: null, en: null };
   const panel = $('#panel'), body = panel.querySelector('.panel-body');
 
   // la barra del panel muestra el comando que lo abrió, como en una terminal
   const slug = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   function panelCommand(d) {
     if (d.type === 'root') return 'whoami';
-    const dir = (CMD[d.branch] || './').replace('./', '~/');
+    const dir = (T().cmd[d.branch] || './').replace('./', '~/');
     if (d.type === 'hub') return `ls ${dir}/`;
     if (d.type === 'sub') return `ls ${dir}/${slug(d.label)}/`;
     if (d.data.kind === 'link') return `open ${bare(d.data.link.url)}`;
@@ -954,6 +1171,7 @@
   }
 
   function openPanel(d) {
+    activeNodeId = d.id;
     body.innerHTML = panelHTML(d);
     panel.classList.add('open');
     panel.setAttribute('aria-hidden', 'false');
@@ -963,10 +1181,10 @@
     // el contenido sale tecleado desde binario, en cascada rápida
     body.querySelectorAll(':scope > h2, :scope > p, :scope > dl, .items li').forEach((el, i) => {
       prepType(el);
-      setTimeout(() => type(el, .3), 120 + i * 60);
+      later(() => type(el, .3), 120 + i * 60);
     });
   }
-  function closePanel() { panel.classList.remove('open'); panel.setAttribute('aria-hidden', 'true'); scene?.clearSelection(); }
+  function closePanel() { activeNodeId = null; panel.classList.remove('open'); panel.setAttribute('aria-hidden', 'true'); scene?.clearSelection(); }
   panel.querySelector('.close').addEventListener('click', closePanel);
   addEventListener('keydown', e => { if (e.key === 'Escape') closePanel(); });
 
@@ -975,15 +1193,15 @@
   const facts = rows => `<dl class="facts">${rows.filter(r => r[1] !== '' && r[1] != null).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
 
   function panelHTML(d) {
-    const x = d.data, P = PROFILE, U = GH.user;
-    const where = d.type === 'hub' ? 'Rama' : BRANCH_LABEL[d.branch];
+    const x = d.data, P = PROFILE, U = GH.user, t = T();
+    const where = d.type === 'hub' ? t.branchHub : t.branches[d.branch];
     switch (x.kind) {
       case 'root':
         return `<img class="avatar" src="${esc(P.avatar || U.avatar_url)}" alt="">
           <h2>${esc(P.name)}</h2>
           <p>${esc(P.bio || U.bio)}</p>
-          ${facts([['Usuario', P.handle], ['Ubicación', P.location], ['Proyectos', GRAPH.repos.length], ['En GitHub desde', new Date(U.created_at).getFullYear()]])}
-          <div class="actions">${(P.links || []).filter(l => /^mailto:/.test(l.url)).map(l => linkBtn('Escribirme', l.url)).join('')}${linkBtn('GitHub', U.html_url || `https://github.com/${P.github}`, true)}</div>`;
+          ${facts([[t.rootHandle, P.handle], [t.rootLoc, P.location], [t.rootProjects, GRAPH.repos.length], [t.rootSince, new Date(U.created_at).getFullYear()]])}
+          <div class="actions">${(P.links || []).filter(l => /^mailto:/.test(l.url)).map(l => linkBtn(t.emailMe, l.url)).join('')}${linkBtn('GitHub', U.html_url || `https://github.com/${P.github}`, true)}</div>`;
       case 'hub':
       case 'group':
         return `<p class="branch">${esc(where)}</p><h2>${esc(d.label)}</h2>${nodeList(d.children)}`;
@@ -991,33 +1209,33 @@
         const r = x.repo;
         const skills = GRAPH.nodes.filter(n => n.data.kind === 'skill' && n.data.repos.includes(r.name));
         const code = r.url && /github\.com/.test(r.url);
-        return `<p class="branch">Proyecto</p><h2>${esc(r.title)}</h2>
+        return `<p class="branch">${esc(t.projectLabel)}</p><h2>${esc(r.title)}</h2>
           ${r.description ? `<p>${esc(r.description)}</p>` : ''}
-          ${facts([['Lenguaje', r.language || ''], ['Web', r.homepage ? bare(r.homepage) : ''], ['Estrellas', r.extra ? '' : r.stars], ['Actualizado', r.pushed_at ? ago(r.pushed_at) : ''], ['Temas', r.topics.join(', ')]])}
-          ${skills.length ? `<p>Habilidades que usa:</p>${nodeList(skills)}` : ''}
-          <div class="actions">${r.homepage ? linkBtn(`Abrir ${r.title}`, r.homepage) : ''}${code ? linkBtn('Ver código', r.url, !!r.homepage) : ''}</div>`;
+          ${facts([[t.langLabelFact, r.language || ''], [t.webLabel, r.homepage ? bare(r.homepage) : ''], [t.starsLabel, r.extra ? '' : r.stars], [t.updatedLabel, r.pushed_at ? ago(r.pushed_at) : ''], [t.topicsLabel, r.topics.join(', ')]])}
+          ${skills.length ? `<p>${esc(t.skillsUsed)}</p>${nodeList(skills)}` : ''}
+          <div class="actions">${r.homepage ? linkBtn(t.openItem(r.title), r.homepage) : ''}${code ? linkBtn(t.viewCode, r.url, !!r.homepage) : ''}</div>`;
       }
       case 'lang': {
         const rs = GRAPH.nodes.filter(n => n.data.kind === 'repo' && n.data.repo.language === x.lang);
-        return `<p class="branch">Lenguaje</p><h2>${esc(x.lang)}</h2><p>Lenguaje principal en ${plural(x.count, 'proyecto', 'proyectos')}:</p>${nodeList(rs)}`;
+        return `<p class="branch">${esc(t.langLabelFact)}</p><h2>${esc(x.lang)}</h2><p>${esc(t.langLead(x.count))}</p>${nodeList(rs)}`;
       }
       case 'skill': {
         const rs = x.repos.map(n => GRAPH.byId.get(`repo:${n}`));
-        return `<p class="branch">Habilidad de ${esc(x.group.toLowerCase())}</p><h2>${esc(x.skill.name)}</h2>
+        return `<p class="branch">${esc(t.skillBranch(x.group))}</p><h2>${esc(x.skill.name)}</h2>
           ${x.skill.note ? `<p>${esc(x.skill.note)}</p>` : ''}
-          ${rs.length ? `<p>La usé en:</p>${nodeList(rs)}` : '<p>Un área que sigo explorando por mi cuenta.</p>'}`;
+          ${rs.length ? `<p>${esc(t.usedIn)}</p>${nodeList(rs)}` : `<p>${esc(t.exploringSkill)}</p>`}`;
       }
       case 'job': {
         const j = x.job;
-        return `<p class="branch">${x.cert ? 'Certificación' : x.edu ? 'Formación' : 'Experiencia'}</p><h2>${esc(j.role || j.title)}</h2>
-          ${facts([['Dónde', j.org || j.school || ''], ['Cuándo', j.period || ''], ['Lugar', j.place || '']])}
+        return `<p class="branch">${esc(x.cert ? t.certLabel : x.edu ? t.eduLabel : t.expLabel)}</p><h2>${esc(j.role || j.title)}</h2>
+          ${facts([[t.whereLabel, j.org || j.school || ''], [t.whenLabel, j.period || ''], [t.placeLabel, j.place || '']])}
           ${j.description ? `<p>${esc(j.description)}</p>` : ''}
-          ${j.url ? `<div class="actions">${linkBtn('Más información', j.url)}</div>` : ''}`;
+          ${j.url ? `<div class="actions">${linkBtn(t.moreInfo, j.url)}</div>` : ''}`;
       }
       case 'link':
-        return `<p class="branch">Contacto</p><h2>${esc(x.link.label)}</h2>
+        return `<p class="branch">${esc(t.contactLabel)}</p><h2>${esc(x.link.label)}</h2>
           <p>${esc(bare(x.link.url))}</p>
-          <div class="actions">${linkBtn(/^mailto:/.test(x.link.url) ? 'Escribir correo' : `Abrir ${x.link.label}`, x.link.url)}</div>`;
+          <div class="actions">${linkBtn(/^mailto:/.test(x.link.url) ? t.sendEmail : t.openItem(x.link.label), x.link.url)}</div>`;
       default:
         return `<p class="branch">${esc(where)}</p><h2>${esc(x.title || d.label)}</h2><p>${esc(x.text || '')}</p>`;
     }
@@ -1025,35 +1243,114 @@
 
   // ---------- vista CV ----------
   function renderCV(P, G, graph) {
-    const U = G.user;
+    const U = G.user, t = T();
     const links = (P.links || []).filter(l => l.url);
     const rows = list => `<ul class="items">${list.map(j => `<li><div class="item"><b>${esc(j.role || j.title)}</b><span>${esc([j.org || j.school, j.period].filter(Boolean).join(', '))}${j.description ? `. ${esc(j.description)}` : ''}</span></div></li>`).join('')}</ul>`;
     $('#cv').innerHTML = `<div class="cv">
       <div class="cv-head">
-        <img src="${esc(P.avatar || U.avatar_url)}" alt="Foto de ${esc(P.name)}">
-        <div><h1>${esc(P.name)}</h1>${P.alias ? `<p class="cv-alias">${esc(P.alias)}</p>` : ''}<p>${esc(P.headline)} en ${esc(P.location || '')}</p></div>
+        <img src="${esc(P.avatar || U.avatar_url)}" alt="${esc(t.photoAlt(P.name))}">
+        <div><h1>${esc(P.name)}</h1>${P.alias ? `<p class="cv-alias">${esc(P.alias)}</p>` : ''}<p>${esc(t.headlineIn(P.headline, P.location || ''))}</p></div>
       </div>
       <ul class="cv-contact">${links.map(l => `<li><span>${esc(l.label)}</span> ${esc(bare(l.url))}</li>`).join('')}</ul>
       <div class="actions">
-        <button class="btn" type="button" onclick="print()">Imprimir o guardar PDF</button>
+        <button class="btn" type="button" onclick="print()">${esc(t.printPdf)}</button>
         ${links.map(l => linkBtn(l.label, l.url, true)).join('')}
       </div>
-      <h2>Perfil</h2><p class="bio">${esc(P.bio)}</p>
-      ${P.experience?.length ? `<h2>Experiencia</h2>${rows(P.experience)}` : ''}
-      <h2>Proyectos</h2>
+      <h2>${esc(t.cvProfile)}</h2><p class="bio">${esc(P.bio)}</p>
+      ${P.experience?.length ? `<h2>${esc(t.cvExperience)}</h2>${rows(P.experience)}` : ''}
+      <h2>${esc(t.cvProjects)}</h2>
       <ul class="items">${graph.repos.map(r => {
         const href = r.homepage || r.url;
         const inner = `<b>${esc(r.title)}</b><span>${esc(brief(r.description, 200) || r.language || '')}</span>${href ? `<span class="cv-url">${esc(bare(href))}</span>` : ''}`;
         return `<li>${href ? `<a class="item" href="${esc(href)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="item">${inner}</div>`}</li>`;
       }).join('')}</ul>
-      ${P.skills?.length ? `<h2>Habilidades</h2><dl class="cv-skills">${P.skills.map(g => `<dt>${esc(g.group)}</dt><dd>${esc(g.items.map(s => s.name).join(', '))}</dd>`).join('')}</dl>` : ''}
-      ${P.education?.length ? `<h2>Formación</h2>${rows(P.education)}` : ''}
-      ${P.certifications?.length ? `<h2>Certificaciones</h2>${rows(P.certifications)}` : ''}
-      <h2>Intereses</h2><p>${esc((P.interests || []).join(', '))}</p>
+      ${P.skills?.length ? `<h2>${esc(t.cvSkills)}</h2><dl class="cv-skills">${P.skills.map(g => `<dt>${esc(g.group)}</dt><dd>${esc(g.items.map(s => s.name).join(', '))}</dd>`).join('')}</dl>` : ''}
+      ${P.education?.length ? `<h2>${esc(t.cvEducation)}</h2>${rows(P.education)}` : ''}
+      ${P.certifications?.length ? `<h2>${esc(t.cvCertifications)}</h2>${rows(P.certifications)}` : ''}
+      <h2>${esc(t.cvInterests)}</h2><p>${esc((P.interests || []).join(', '))}</p>
     </div>`;
   }
 
-  // ---------- vistas ----------
+  // ---------- idioma y vistas ----------
+  function applyChrome() {
+    const t = T();
+    document.documentElement.lang = LANG;
+    document.title = t.title;
+    $('meta[name="description"]')?.setAttribute('content', t.metaDesc);
+    $('meta[property="og:title"]')?.setAttribute('content', t.title);
+    $('meta[property="og:description"]')?.setAttribute('content', t.metaDesc);
+    const skip = $('.skip');
+    if (skip) skip.textContent = t.skip;
+    const nav = $('.nav');
+    if (nav) {
+      nav.setAttribute('aria-label', t.navLabel);
+      const pLink = nav.querySelector('[data-jump="projects"]');
+      const sLink = nav.querySelector('[data-jump="skills"]');
+      const cLink = nav.querySelector('[data-jump="social"]');
+      if (pLink) pLink.textContent = t.navProjects;
+      if (sLink) sLink.textContent = t.navSkills;
+      if (cLink) cLink.textContent = t.navContact;
+    }
+    const sw = $('.lang-switch');
+    if (sw) {
+      sw.setAttribute('aria-label', t.langLabel);
+      sw.querySelectorAll('button[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
+    }
+    panel.querySelector('.close')?.setAttribute('aria-label', t.closePanel);
+  }
+
+  async function ensureProfile(lang) {
+    if (!PROFILES.es) PROFILES.es = await getJSON('data/profile.json');
+    if (lang === 'en' && !PROFILES.en) {
+      const en = await getJSON('data/profile.en.json');
+      PROFILES.en = {
+        ...PROFILES.es,
+        ...en,
+        video: PROFILES.es.video ? { ...PROFILES.es.video, ...(en.video || {}) } : en.video,
+      };
+    }
+    return PROFILES[lang] || PROFILES.es;
+  }
+
+  async function setLang(next) {
+    next = next === 'en' ? 'en' : 'es';
+    if (next === LANG) return;
+    LANG = next;
+    store.set(LANG_KEY, LANG);
+    const sp = new URLSearchParams(location.search);
+    if (sp.has('lang')) {
+      sp.set('lang', LANG);
+      const q = sp.toString();
+      history.replaceState(null, '', `${location.pathname}${q ? `?${q}` : ''}${location.hash}`);
+    }
+    PROFILE = await ensureProfile(LANG);
+    applyChrome();
+    const prevNode = panel.classList.contains('open') ? activeNodeId : null;
+    const savedY = scrollY;
+    const inCV = document.body.classList.contains('cv-mode');
+    clearTyping();
+    window.ScrollTrigger?.getAll().forEach(st => st.kill());
+    scene?.destroy();
+    GRAPH = buildGraph(PROFILE, GH);
+    layout(GRAPH);
+    story.build(GRAPH, PROFILE);
+    scene = createScene(GRAPH, PROFILE, GH);
+    renderCV(PROFILE, GH, GRAPH);
+    window.ScrollTrigger?.refresh();
+    if (!inCV) {
+      scrollTo(0, savedY);
+      story.measure();
+      story.sections.forEach(sec => {
+        if (sec.getBoundingClientRect().top < innerHeight * .85) typeChapter(sec);
+      });
+    }
+    if (prevNode && !inCV && GRAPH.byId.has(prevNode)) {
+      scene.selectNode(GRAPH.byId.get(prevNode));
+    } else {
+      closePanel();
+    }
+  }
+
   let netScroll = 0;
   function setView(v) {
     const cv = v === 'cv';
@@ -1063,12 +1360,15 @@
     document.body.classList.toggle('cv-mode', cv);
     $('#cv').hidden = !cv;
     closePanel();
-    history.replaceState(null, '', cv ? '#cv' : location.pathname);
+    history.replaceState(null, '', `${location.pathname}${location.search}${cv ? '#cv' : ''}`);
     if (cv) scrollTo(0, 0);
     else { story.measure(); scrollTo(0, netScroll); }
   }
   function setupNav() {
     $('#cv-toggle').addEventListener('click', () => setView(document.body.classList.contains('cv-mode') ? 'net' : 'cv'));
+    document.querySelectorAll('.lang-switch button[data-lang]').forEach(btn => {
+      btn.addEventListener('click', () => { setLang(btn.dataset.lang).catch(console.error); });
+    });
     document.addEventListener('click', e => {
       const a = e.target.closest('[data-jump]');
       if (!a) return;
@@ -1109,10 +1409,11 @@
 
   async function main() {
     readTokens();
+    applyChrome();
     boot.start();
-    boot.line('iniciando terminal…');
-    PROFILE = await getJSON('data/profile.json');
-    boot.line(`leyendo github.com/${PROFILE.github}…`);
+    boot.line(T().bootStart);
+    PROFILE = await ensureProfile(LANG);
+    boot.line(T().bootReading(PROFILE.github));
     GH = await loadGitHub(PROFILE.github);
     $('#brand').innerHTML = `${esc(PROFILE.name)}${PROFILE.alias ? ` <span class="handle">${esc(PROFILE.alias)}</span>` : ''}`;
     GRAPH = buildGraph(PROFILE, GH);
@@ -1123,8 +1424,8 @@
     setupNav();
     document.fonts?.ready.then(() => story.measure());
     const visible = GRAPH.repos.length;
-    boot.line(`${plural(visible, 'proyecto encontrado', 'proyectos encontrados')}`);
-    boot.line('encendiendo la red…');
+    boot.line(T().bootFound(visible));
+    boot.line(T().bootPower);
     await boot.finished();
     $('#loader').classList.add('gone');
     performance.mark?.('portafolio:listo'); // para medir cuánto tarda en aparecer la página
@@ -1132,6 +1433,6 @@
 
   main().catch(err => {
     console.error(err);
-    $('#loader').textContent = `No se pudo cargar el portafolio: ${err.message.replace(/\.$/, '')}. Recarga la página para intentarlo de nuevo.`;
+    $('#loader').textContent = T().loadError(err.message.replace(/\.$/, ''));
   });
 })();
